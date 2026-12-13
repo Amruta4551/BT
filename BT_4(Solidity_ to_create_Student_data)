@@ -1,0 +1,72 @@
+# Q. Write a program in solidity to create Student data. 
+# Use the following constructs:
+#  • Structures 
+#  • Arrays
+#  • Fallback
+
+// SPDX-License-Identifier: UNLICENSED
+pragma solidity 0.8.34;
+
+contract StudentManagement {
+
+    // 1. Structure
+    struct Student {
+        uint id;
+        string name;
+        uint age;
+        string course;
+    }
+
+    // 2. Array
+    Student[] public studentarr;
+
+    // 3. Add Student
+    function addStudent(
+        uint _id,
+        string memory _name,
+        uint _age,
+        string memory _course
+    ) public {
+        studentarr.push(
+            Student(_id, _name, _age, _course)
+        );
+    }
+
+    // 4. Display All Students
+    function displayAllStudent()
+        public
+        view
+        returns (Student[] memory)
+    {
+        return studentarr;
+    }
+
+    // 5. Get Student By ID
+    function getStudentByid(uint _id)
+        public
+        view
+        returns (uint, string memory, uint, string memory)
+    {
+        for (uint i = 0; i < studentarr.length; i++) {
+
+            if (studentarr[i].id == _id) {
+                return (
+                    studentarr[i].id,
+                    studentarr[i].name,
+                    studentarr[i].age,
+                    studentarr[i].course
+                );
+            }
+        }
+
+        revert("Student not found");
+    }
+
+    // 6. Receive Ether
+    receive() external payable {
+    }
+
+    // 7. Fallback Function
+    fallback() external payable {
+    }
+}
